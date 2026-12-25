@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" href="data:," />
+<title>تحدي الـ60 ثانية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){try{var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",d?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+</script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --ink:#1d1b4b;
+    --line:#1d1b4b;
+    --sh:29,27,75;
+    --sky:#38b6ff;
+    --sky-deep:#1479d6;
+    --op:#1479d6;
+    --sun:#ffc531;
+    --coral:#ff5d73;
+    --mint:#22c98d;
+    --grape:#7c5cff;
+    --paper:#ffffff;
+    --bg1:#ffffff; --bg2:#ffffff; --bg3:#ffffff; --glow:transparent;
+    --cloud:#eef2f7;
+    --sym:rgba(29,27,75,.10); --sym-shadow:transparent;
+    --accent-text:#0d5b9e; --muted:#5a6790;
+    --teacher-bg:#ffffff; --teacher-ink:#274069; --dash:rgba(var(--sh),.45);
+    --h1-shadow:#dbeafe; --track:#e5e7eb; --float-shadow:#ffffff;
+    --good:#0d9d68; --bad:#e83e57; --best:#b97d00;
+    --toast-bg:#1d1b4b; --toast-fg:#ffffff;
+    --shadow:0 6px 0 rgba(var(--sh),.9);
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --ink:#ffffff;
+    --line:#f5f5f5;
+    --sh:255,255,255;
+    --op:#6fd0ff;
+    --paper:#000000;
+    --bg1:#000000; --bg2:#000000; --bg3:#000000; --glow:transparent;
+    --cloud:#1a1a1a;
+    --sym:rgba(255,255,255,.22); --sym-shadow:transparent;
+    --accent-text:#8fd4ff; --muted:#c9c9c9;
+    --teacher-bg:#000000; --teacher-ink:#e8e8e8; --dash:rgba(255,255,255,.55);
+    --h1-shadow:#262626; --track:#262626; --float-shadow:#000000;
+    --good:#3fe0a8; --bad:#ff8fa3; --best:#ffd166;
+    --toast-bg:#ffffff; --toast-fg:#000000;
+    color-scheme:dark;
+  }
+  html,body{margin:0;padding:0;}
+  html{background-color:var(--bg2);}
+  body{
+    font-family:"Baloo Bhaijaan 2","Cairo",system-ui,sans-serif;
+    color:var(--ink);
+    min-height:100dvh;
+    background-color:var(--bg2);
+    background-image:
+      radial-gradient(560px 380px at 85% -60px, var(--glow) 0%, transparent 62%),
+      linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 46%, var(--bg3) 100%);
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  /* floating math symbols */
+  .bg-symbols{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+  .bg-symbols span{
+    position:absolute;font-weight:800;color:var(--sym);
+    text-shadow:0 3px 0 var(--sym-shadow);
+    animation:floaty 7s ease-in-out infinite;
+    user-select:none;
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(7deg)}}
+  .cloud{position:absolute;background:var(--cloud);border-radius:999px;opacity:.9;}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:var(--cloud);border-radius:50%;}
+  .cloud::before{width:55%;height:180%;top:-95%;inset-inline-start:16%;}
+  .cloud::after{width:38%;height:130%;top:-60%;inset-inline-end:12%;}
+
+  main{position:relative;z-index:1;max-width:540px;margin:0 auto;padding:18px 16px 30px;}
+  @media (max-width:640px){main{padding-top:78px;}}
+  .screen{display:none;}
+  .screen.active{display:block;animation:pop-in .35s cubic-bezier(.2,1.6,.4,1);}
+  @keyframes pop-in{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ---------- start ---------- */
+  .badge-clock{
+    width:104px;height:104px;margin:8px auto 4px;position:relative;
+    background:var(--sun);border:5px solid var(--line);border-radius:50%;
+    box-shadow:var(--shadow);
+    display:grid;place-items:center;
+  }
+  .badge-clock::before,.badge-clock::after{content:"";position:absolute;background:#1d1b4b;border-radius:99px;transform-origin:bottom center;}
+  .badge-clock::before{width:7px;height:34px;bottom:50%;animation:tick-hand 12s linear infinite;}
+  .badge-clock::after{width:7px;height:24px;bottom:50%;transform:rotate(115deg);}
+  @keyframes tick-hand{to{transform:rotate(360deg)}}
+  .badge-clock i{width:14px;height:14px;background:var(--coral);border:3px solid var(--line);border-radius:50%;z-index:1;}
+  h1{
+    margin:10px 0 2px;text-align:center;font-size:clamp(40px,11vw,58px);line-height:1.12;font-weight:800;
+    color:var(--ink);
+    text-shadow:0 4px 0 var(--h1-shadow), 0 8px 0 rgba(20,121,214,.25);
+  }
+  h1 .num{color:var(--coral);}
+  .tagline{text-align:center;font-size:19px;font-weight:700;color:var(--accent-text);margin:4px 0 18px;}
+
+  .card{
+    background:var(--paper);border:4px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow);padding:18px;
+  }
+  .rules{display:grid;gap:12px;margin:0;padding:0;list-style:none;}
+  .rules li{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:700;line-height:1.45;}
+  .rules .ic{
+    flex:0 0 46px;width:46px;height:46px;border:3px solid var(--line);border-radius:15px;
+    display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;
+    box-shadow:0 4px 0 rgba(var(--sh),.9);
+  }
+  .ic.plus{background:var(--mint)} .ic.minus{background:var(--coral)} .ic.level{background:var(--grape)}
+  .rules b{color:var(--op);}
+
+  .big-btn{
+    display:block;width:100%;margin-top:20px;min-height:72px;cursor:pointer;
+    font-family:inherit;font-size:30px;font-weight:800;color:#fff;
+    background:linear-gradient(180deg,#ff7d92,var(--coral));
+    border:4px solid var(--line);border-radius:22px;box-shadow:0 8px 0 rgba(var(--sh),.95);
+    transition:transform .08s, box-shadow .08s;
+  }
+  .big-btn:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(var(--sh),.95);}
+  .big-btn.green{background:linear-gradient(180deg,#3fe0a8,var(--mint));}
+  .big-btn.blue{background:linear-gradient(180deg,#5cc4ff,var(--sky-deep));font-size:24px;min-height:64px;}
+
+  .teacher{
+    margin-top:22px;text-align:center;background:var(--teacher-bg);
+    border:3px dashed var(--dash);border-radius:20px;padding:12px 14px;
+  }
+  .teacher p{margin:0;font-size:16.5px;font-weight:700;color:var(--teacher-ink);line-height:1.6;}
+  .teacher a{
+    display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:44px;
+    padding:6px 18px;background:#25d366;color:#08351c;text-decoration:none;
+    font-size:19px;font-weight:800;border:3px solid var(--line);border-radius:999px;
+    box-shadow:0 4px 0 rgba(var(--sh),.9);
+  }
+  .teacher a:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(var(--sh),.9);}
+  .teacher .phone{direction:ltr;unicode-bidi:embed;letter-spacing:.5px;}
+
+  /* ---------- game ---------- */
+  .hud{display:flex;gap:10px;align-items:stretch;margin-bottom:12px;}
+  .hud .box{
+    flex:1;background:var(--paper);border:3.5px solid var(--line);border-radius:18px;
+    box-shadow:0 5px 0 rgba(var(--sh),.9);padding:6px 4px 4px;text-align:center;
+  }
+  .hud .label{font-size:14px;font-weight:700;color:var(--muted);line-height:1.2;}
+  .hud .value{font-size:27px;font-weight:800;line-height:1.15;}
+  .hud .value.streak-hot{color:var(--coral);}
+  #sound-btn{
+    flex:0 0 56px;cursor:pointer;font-size:24px;background:var(--sun);
+    border:3.5px solid var(--line);border-radius:18px;box-shadow:0 5px 0 rgba(var(--sh),.9);
+    display:grid;place-items:center;padding:0;
+  }
+  #sound-btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(var(--sh),.9);}
+
+  .timer-wrap{
+    background:var(--paper);border:3.5px solid var(--line);border-radius:999px;
+    box-shadow:0 5px 0 rgba(var(--sh),.9);padding:6px;margin-bottom:16px;position:relative;
+  }
+  .timer-track{height:30px;border-radius:999px;background:var(--track);overflow:hidden;position:relative;}
+  #timer-bar{
+    height:100%;width:100%;border-radius:999px;
+    background:repeating-linear-gradient(-55deg,var(--mint) 0 18px,#1db57f 18px 36px);
+    transition:width .1s linear;
+  }
+  #timer-bar.warn{background:repeating-linear-gradient(-55deg,var(--sun) 0 18px,#f2ae00 18px 36px);}
+  #timer-bar.danger{background:repeating-linear-gradient(-55deg,var(--coral) 0 18px,#e83e57 18px 36px);animation:pulse .5s ease-in-out infinite alternate;}
+  @keyframes pulse{from{filter:brightness(1)}to{filter:brightness(1.25)}}
+  #timer-text{
+    position:absolute;inset:0;display:grid;place-items:center;
+    font-size:20px;font-weight:800;color:var(--ink);
+    text-shadow:0 1.5px 0 var(--float-shadow);
+  }
+  .float-delta{
+    position:absolute;top:10px;inset-inline-end:18px;font-size:23px;font-weight:800;
+    pointer-events:none;animation:rise .9s ease-out forwards;z-index:3;
+    text-shadow:0 2px 0 var(--float-shadow);
+  }
+  .float-delta.good{color:var(--good);} .float-delta.bad{color:var(--bad);}
+  @keyframes rise{from{opacity:0;transform:translateY(6px) scale(.8)}25%{opacity:1}to{opacity:0;transform:translateY(-20px) scale(1.12)}}
+
+  .question-card{position:relative;text-align:center;padding:22px 14px 18px;overflow:visible;}
+  .level-chip{
+    position:absolute;top:-17px;inset-inline-start:18px;
+    background:var(--grape);color:#fff;font-weight:800;font-size:16px;
+    border:3px solid var(--line);border-radius:999px;padding:2px 16px;
+    box-shadow:0 4px 0 rgba(var(--sh),.9);transform:rotate(-3deg);
+  }
+  #feedback{min-height:34px;font-size:23px;font-weight:800;color:var(--good);}
+  #feedback.bad{color:var(--bad);}
+  #question{
+    direction:ltr;font-size:clamp(52px,15vw,76px);font-weight:800;line-height:1.15;
+    letter-spacing:1px;margin:2px 0 6px;
+  }
+  #question .op{color:var(--op);}
+  .question-card.shake{animation:shake .4s;}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+  .question-card.celebrate{animation:celebrate .45s cubic-bezier(.2,1.8,.4,1);}
+  @keyframes celebrate{0%{transform:scale(1)}40%{transform:scale(1.035) rotate(-.6deg)}100%{transform:scale(1)}}
+
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;}
+  .ans{
+    min-height:84px;cursor:pointer;font-family:inherit;
+    font-size:clamp(32px,9vw,42px);font-weight:800;color:#fff;
+    border:4px solid var(--line);border-radius:22px;
+    box-shadow:0 7px 0 rgba(var(--sh),.95);
+    transition:transform .08s, box-shadow .08s, opacity .15s;
+    text-shadow:0 2.5px 0 rgba(0,0,0,.35);
+  }
+  .ans:active:not(:disabled){transform:translateY(5px);box-shadow:0 2px 0 rgba(var(--sh),.95);}
+  .ans.c0{background:linear-gradient(180deg,#5cc4ff,#1b8fe0);}
+  .ans.c1{background:linear-gradient(180deg,#ffb03a,#f28c00);}
+  .ans.c2{background:linear-gradient(180deg,#9a7dff,#6d4bf0);}
+  .ans.c3{background:linear-gradient(180deg,#ff8fa3,#f04e6b);}
+  .ans.right{background:linear-gradient(180deg,#3fe0a8,#12a96f)!important;animation:ans-pop .45s cubic-bezier(.2,2,.4,1);}
+  .ans.wrong{background:linear-gradient(180deg,#8b93b8,#626b96)!important;opacity:.75;animation:shake .4s;}
+  .ans.dim{opacity:.45;}
+  @keyframes ans-pop{0%{transform:scale(1)}45%{transform:scale(1.12) rotate(-1.5deg)}100%{transform:scale(1)}}
+
+  .particle{position:fixed;z-index:50;pointer-events:none;border-radius:3px;animation:burst .85s ease-out forwards;}
+  @keyframes burst{
+    from{opacity:1;transform:translate(0,0) rotate(0) scale(1);}
+    to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.6);}
+  }
+  .level-toast{
+    position:fixed;top:16%;inset-inline:0;margin:auto;width:fit-content;z-index:60;
+    background:var(--sun);border:4px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:10px 26px;font-size:27px;font-weight:800;color:#1d1b4b;
+    transform:rotate(-2deg);animation:toast-in 1.6s ease forwards;pointer-events:none;
+  }
+  @keyframes toast-in{0%{opacity:0;transform:translateY(-24px) rotate(-2deg) scale(.8)}18%{opacity:1;transform:translateY(0) rotate(-2deg) scale(1.05)}30%{transform:rotate(-2deg) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-14px) rotate(-2deg)}}
+
+  /* ---------- end ---------- */
+  .trophy{width:118px;height:118px;margin:4px auto 0;display:block;animation:bob 2.2s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+  .end-title{text-align:center;font-size:clamp(34px,10vw,46px);font-weight:800;margin:6px 0 0;line-height:1.25;}
+  .end-sub{text-align:center;font-size:19px;font-weight:700;color:var(--accent-text);margin:2px 0 16px;}
+  .score-hero{text-align:center;padding:16px 12px 12px;}
+  .score-hero .label{font-size:17px;font-weight:700;color:var(--muted);}
+  .score-hero .score{font-size:76px;font-weight:800;line-height:1.05;color:var(--coral);text-shadow:0 4px 0 rgba(var(--sh),.14);}
+  .best-line{font-size:18px;font-weight:800;color:var(--best);}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px;}
+  .stat{background:var(--paper);border:3.5px solid var(--line);border-radius:18px;box-shadow:0 5px 0 rgba(var(--sh),.9);padding:8px 2px 6px;text-align:center;}
+  .stat .v{font-size:25px;font-weight:800;line-height:1.15;}
+  .stat .l{font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.3;}
+  @media (max-width:400px){.stats{grid-template-columns:repeat(2,1fr);}}
+  .toast{
+    position:fixed;bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    inset-inline:0;margin:auto;width:fit-content;max-width:92vw;z-index:70;
+    background:var(--toast-bg);color:var(--toast-fg);font-weight:800;font-size:17px;text-align:center;
+    border-radius:999px;padding:12px 24px;box-shadow:0 8px 24px rgba(var(--sh),.35);
+    opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;transform:translateY(10px);
+  }
+  .toast.show{opacity:1;transform:none;}
+
+  /* ---------- day / night toggle ---------- */
+  body,.card,.hud .box,.timer-wrap,.stat,.teacher{
+    transition:background-color .3s ease,color .3s ease,border-color .3s ease;
+  }
+  #theme-btn{
+    position:fixed;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;z-index:80;
+    width:52px;height:52px;border-radius:50%;cursor:pointer;padding:0;
+    display:grid;place-items:center;
+    background:var(--sun);color:#1d1b4b;
+    border:3.5px solid var(--line);box-shadow:0 5px 0 rgba(var(--sh),.9);
+    transition:transform .08s,box-shadow .08s,background-color .3s ease,color .3s ease;
+  }
+  #theme-btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(var(--sh),.9);}
+  #theme-btn:focus-visible{outline:3px dashed var(--accent-text);outline-offset:3px;}
+  #theme-btn svg{width:27px;height:27px;display:block;}
+  #theme-btn .icon-sun{display:none;}
+  html[data-theme="dark"] #theme-btn{background:#000000;color:#ffc531;}
+  html[data-theme="dark"] .trophy{filter:drop-shadow(0 0 7px rgba(255,255,255,.35));}
+  html[data-theme="dark"] #theme-btn .icon-sun{display:block;}
+  html[data-theme="dark"] #theme-btn .icon-moon{display:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    .bg-symbols span,.badge-clock::before,.trophy,#timer-bar.danger{animation:none;}
+    .screen.active{animation:none;}
+    body,.card,.hud .box,.timer-wrap,.stat,.teacher,#theme-btn{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="bg-symbols" id="bg" aria-hidden="true"></div>
+
+<button id="theme-btn" type="button" aria-pressed="false" aria-label="التبديل للوضع الليلي" title="الوضع الليلي">
+  <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="currentColor"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></g></svg>
+</button>
+
+<main>
+  <!-- ======= START ======= -->
+  <section class="screen active" id="screen-start">
+    <div class="badge-clock" aria-hidden="true"><i></i></div>
+    <h1>تحدي الـ<span class="num">60</span> ثانية</h1>
+    <p class="tagline">جاوب بسرعة… وخلّي الوقت يجري وراك!</p>
+
+    <div class="card">
+      <ul class="rules">
+        <li><span class="ic plus">+2</span><span>كل إجابة صح بتزودك <b>ثانيتين</b> ونقاط أكتر</span></li>
+        <li><span class="ic minus">−3</span><span>الإجابة الغلط بتنقص من وقتك <b>3 ثواني</b>، ركّز!</span></li>
+        <li><span class="ic level">↑</span><span>كل ما تكسب، المستوى يعلى والمسائل تبقى <b>أقوى</b></span></li>
+      </ul>
+    </div>
+
+    <button class="big-btn" id="start-btn" type="button">يلا نبدأ!</button>
+
+    <div class="teacher">
+      <p>دروس ومذكرات رياضيات للمرحلة الابتدائية مع <b>مستر محمد</b></p>
+      <a href="https://wa.me/201284868100" target="_blank" rel="noopener" aria-label="كلّم مستر محمد على واتساب">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+        واتساب <span class="phone">01284868100</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ======= GAME ======= -->
+  <section class="screen" id="screen-game">
+    <div class="hud">
+      <div class="box"><div class="label">النقاط</div><div class="value" id="hud-score">0</div></div>
+      <div class="box"><div class="label">سلسلة الصح</div><div class="value" id="hud-streak">0</div></div>
+      <div class="box"><div class="label">المستوى</div><div class="value" id="hud-level">1</div></div>
+      <button id="sound-btn" type="button" aria-label="تشغيل أو كتم الصوت">
+        <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#1d1b4b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4Z" fill="#1d1b4b"/>
+          <path id="sound-waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>
+          <path id="sound-x" d="M16 9l6 6M22 9l-6 6" style="display:none"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="timer-wrap" id="timer-wrap">
+      <div class="timer-track">
+        <div id="timer-bar"></div>
+        <div id="timer-text">60</div>
+      </div>
+    </div>
+
+    <div class="card question-card" id="question-card">
+      <span class="level-chip" id="level-chip">المستوى 1</span>
+      <div id="feedback" aria-live="polite"></div>
+      <div id="question" aria-live="polite"></div>
+    </div>
+
+    <div class="answers" id="answers"></div>
+  </section>
+
+  <!-- ======= END ======= -->
+  <section class="screen" id="screen-end">
+    <svg class="trophy" viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M28 14h64v14c0 20-13 34-32 34S28 48 28 28Z" fill="#ffc531" stroke="#1d1b4b" stroke-width="5"/>
+      <path d="M28 22H12c0 16 8 26 20 28M92 22h16c0 16-8 26-20 28" fill="none" stroke="#1d1b4b" stroke-width="5" stroke-linecap="round"/>
+      <path d="M60 62v16M42 96h36M48 78h24l4 18H44Z" fill="#ff8a3d" stroke="#1d1b4b" stroke-width="5" stroke-linejoin="round"/>
+      <path d="m60 24 4.5 9.5L75 35l-7.6 7.2 2 10.3L60 47.4l-9.4 5.1 2-10.3L45 35l10.5-1.5Z" fill="#ff5d73" stroke="#1d1b4b" stroke-width="3.5" stroke-linejoin="round"/>
+    </svg>
+    <h2 class="end-title" id="end-title">خلص الوقت!</h2>
+    <p class="end-sub" id="end-sub"></p>
+
+    <div class="card score-hero">
+      <div class="label">نقاطك في التحدي</div>
+      <div class="score" id="final-score">0</div>
+      <div class="best-line" id="best-line"></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="v" id="stat-correct">0</div><div class="l">إجابة صح</div></div>
+      <div class="stat"><div class="v" id="stat-accuracy">0%</div><div class="l">الدقة</div></div>
+      <div class="stat"><div class="v" id="stat-streak">0</div><div class="l">أطول سلسلة</div></div>
+      <div class="stat"><div class="v" id="stat-level">1</div><div class="l">وصلت لمستوى</div></div>
+    </div>
+
+    <button class="big-btn green" id="again-btn" type="button">العب تاني</button>
+    <button class="big-btn blue" id="share-btn" type="button">شارك نتيجتك مع صحابك</button>
+
+    <div class="teacher">
+      <p>عايز تبقى أسرع في الرياضيات؟ دروس ومذكرات مع <b>مستر محمد</b></p>
+      <a href="https://wa.me/201284868100" target="_blank" rel="noopener" aria-label="كلّم مستر محمد على واتساب">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+        واتساب <span class="phone">01284868100</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* day / night theme: follows the device until the player picks one */
+  var themeManual = false;
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t){
+    document.documentElement.setAttribute("data-theme", t);
+    var dark = t === "dark";
+    var btn = $("theme-btn");
+    btn.setAttribute("aria-pressed", dark ? "true" : "false");
+    btn.setAttribute("aria-label", dark ? "التبديل للوضع النهاري" : "التبديل للوضع الليلي");
+    btn.title = dark ? "الوضع النهاري" : "الوضع الليلي";
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#000000" : "#ffffff");
+  }
+  applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+  $("theme-btn").addEventListener("click", function(){
+    themeManual = true;
+    var now = document.documentElement.getAttribute("data-theme");
+    applyTheme(now === "dark" ? "light" : "dark");
+    tone(700, .1, 0);
+  });
+  if (window.matchMedia){
+    var themeMq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onSystemTheme = function(e){ if (!themeManual) applyTheme(e.matches ? "dark" : "light"); };
+    if (themeMq.addEventListener) themeMq.addEventListener("change", onSystemTheme);
+    else if (themeMq.addListener) themeMq.addListener(onSystemTheme);
+  }
+
+  /* background symbols */
+  var bg = $("bg");
+  var syms = ["+","−","×","÷","=","7","3","9","5","?","+","×","8","4"];
+  var spots = [[4,6],[88,4],[12,78],[90,72],[6,42],[93,38],[20,16],[78,88],[3,92],[70,12],[30,90],[55,3],[96,55],[14,58]];
+  syms.forEach(function(s,i){
+    var el = document.createElement("span");
+    el.textContent = s;
+    el.style.insetInlineStart = spots[i][0] + "%";
+    el.style.top = spots[i][1] + "%";
+    el.style.fontSize = (30 + (i % 4) * 14) + "px";
+    el.style.animationDelay = (i * 0.55) + "s";
+    bg.appendChild(el);
+  });
+  [[8,10,90],[72,20,70],[55,84,80]].forEach(function(c){
+    var el = document.createElement("div");
+    el.className = "cloud";
+    el.style.insetInlineStart = c[0] + "%";
+    el.style.top = c[1] + "%";
+    el.style.width = c[2] + "px";
+    el.style.height = (c[2] * 0.32) + "px";
+    bg.appendChild(el);
+  });
+
+  /* state */
+  var START_TIME = 60, MAX_TIME = 99, BONUS = 2, PENALTY = 3;
+  var timeLeft = START_TIME, score = 0, streak = 0, bestStreak = 0;
+  var correct = 0, wrong = 0, level = 1, playing = false, locked = false;
+  var currentAnswer = 0, timerId = null, lastTick = 0, lastWholeSec = START_TIME;
+  var bestScore = 0, soundOn = true, audioCtx = null;
+  var praise = ["برافو عليك!","جامد!","صح يا بطل!","كمل كده!","إيه السرعة دي!","ممتاز!","عبقري!"];
+  var encourage = ["مش دي… ركّز!","قريبة! اللي جاية صح","خد بالك من الوقت!"];
+
+  function rand(min, max){ return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function pick(arr){ return arr[rand(0, arr.length - 1)]; }
+  function shuffle(arr){
+    for (var i = arr.length - 1; i > 0; i--){
+      var j = rand(0, i), t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  /* sound */
+  function tone(freq, dur, delay, type){
+    if (!soundOn) return;
+    try{
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime + (delay || 0);
+      var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = type || "sine"; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.16, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + dur);
+    }catch(e){}
+  }
+  function sndRight(){ tone(660,.14,0); tone(880,.18,.09); }
+  function sndWrong(){ tone(220,.25,0,"square"); tone(165,.3,.1,"square"); }
+  function sndLevel(){ tone(523,.14,0); tone(659,.14,.1); tone(784,.22,.2); }
+  function sndEnd(){ tone(784,.2,0); tone(659,.2,.16); tone(523,.35,.32); }
+
+  /* question generation by level */
+  function makeQuestion(lv){
+    var ops;
+    if (lv === 1) ops = ["+","+","-","×"];
+    else if (lv === 2) ops = ["+","-","×","×","÷"];
+    else ops = ["+","-","×","÷"];
+    var op = pick(ops), a, b, ans;
+    if (op === "+"){
+      var cap = [0,20,50,99,150,250][Math.min(lv,5)];
+      a = rand(3, cap); b = rand(2, cap);
+      if (lv >= 4 && Math.random() < .4){ a = rand(25,199); b = rand(15,99); }
+      ans = a + b;
+    } else if (op === "-"){
+      var capS = [0,20,50,99,150,250][Math.min(lv,5)];
+      a = rand(5, capS); b = rand(2, a - 1);
+      if (lv >= 4 && Math.random() < .4){ a = rand(50,299); b = rand(15, a - 5); }
+      ans = a - b;
+    } else if (op === "×"){
+      var hi = [0,5,6,9,9,12][Math.min(lv,5)];
+      a = rand(2, hi); b = rand(2, lv >= 4 ? 12 : 9);
+      if (lv >= 5 && Math.random() < .35){ a = rand(11,19); b = rand(3,9); }
+      ans = a * b;
+    } else {
+      var qHi = [0,5,6,9,12,15][Math.min(lv,5)];
+      b = rand(2, lv >= 3 ? 9 : 6);
+      ans = rand(2, qHi);
+      a = b * ans;
+    }
+    return { a:a, b:b, op:op, ans:ans };
+  }
+
+  function makeOptions(ans){
+    var set = [ans];
+    var deltas = shuffle([1,-1,2,-2,3,-3,10,-10,5,-5,4,-4,9,-9,11,-11]);
+    for (var i = 0; i < deltas.length && set.length < 4; i++){
+      var v = ans + deltas[i];
+      if (v >= 0 && set.indexOf(v) === -1) set.push(v);
+    }
+    var extra = ans + 7;
+    while (set.length < 4){
+      if (set.indexOf(extra) === -1) set.push(extra);
+      extra += 6;
+    }
+    return shuffle(set);
+  }
+
+  /* rendering */
+  function showScreen(id){
+    ["screen-start","screen-game","screen-end"].forEach(function(s){
+      $(s).classList.toggle("active", s === id);
+    });
+    window.scrollTo(0,0);
+  }
+
+  function renderHud(){
+    $("hud-score").textContent = score;
+    var st = $("hud-streak");
+    st.textContent = streak;
+    st.className = "value" + (streak >= 3 ? " streak-hot" : "");
+    $("hud-level").textContent = level;
+    $("level-chip").textContent = "المستوى " + level;
+  }
+
+  function renderTimer(){
+    var shown = Math.max(0, Math.ceil(timeLeft));
+    $("timer-text").textContent = shown + " ثانية";
+    var bar = $("timer-bar");
+    bar.style.width = Math.min(100, (timeLeft / START_TIME) * 100) + "%";
+    bar.className = timeLeft <= 10 ? "danger" : (timeLeft <= 20 ? "warn" : "");
+    bar.id = "timer-bar";
+  }
+
+  function floatDelta(text, good){
+    var el = document.createElement("div");
+    el.className = "float-delta " + (good ? "good" : "bad");
+    el.textContent = text;
+    $("timer-wrap").appendChild(el);
+    setTimeout(function(){ el.remove(); }, 950);
+  }
+
+  function burst(x, y){
+    var colors = ["#ff5d73","#ffc531","#22c98d","#38b6ff","#7c5cff","#ff8a3d"];
+    for (var i = 0; i < 26; i++){
+      var p = document.createElement("div");
+      p.className = "particle";
+      var size = rand(6,12);
+      p.style.width = size + "px"; p.style.height = size + "px";
+      p.style.left = x + "px"; p.style.top = y + "px";
+      p.style.background = pick(colors);
+      if (i % 3 === 0) p.style.borderRadius = "50%";
+      var ang = Math.random() * Math.PI * 2, dist = rand(60,170);
+      p.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+      p.style.setProperty("--dy", (Math.sin(ang) * dist - 60) + "px");
+      p.style.setProperty("--rot", rand(-360,360) + "deg");
+      document.body.appendChild(p);
+      (function(node){ setTimeout(function(){ node.remove(); }, 900); })(p);
+    }
+  }
+
+  function levelToast(lv){
+    var el = document.createElement("div");
+    el.className = "level-toast";
+    el.textContent = "المستوى " + lv + " — يلا يا بطل!";
+    document.body.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 1650);
+  }
+
+  function nextQuestion(){
+    locked = false;
+    var q = makeQuestion(level);
+    currentAnswer = q.ans;
+    $("question").innerHTML = q.a + ' <span class="op">' + q.op + "</span> " + q.b + ' <span class="op">=</span> ?';
+    var box = $("answers");
+    box.innerHTML = "";
+    makeOptions(q.ans).forEach(function(val, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ans c" + i;
+      btn.textContent = val;
+      btn.setAttribute("aria-label", "الإجابة " + val);
+      btn.addEventListener("click", function(){ answer(btn, val); });
+      box.appendChild(btn);
+    });
+  }
+
+  function answer(btn, val){
+    if (!playing || locked) return;
+    locked = true;
+    var buttons = $("answers").children;
+    var fb = $("feedback");
+    var card = $("question-card");
+
+    if (val === currentAnswer){
+      correct++; streak++;
+      if (streak > bestStreak) bestStreak = streak;
+      var gained = 10 + level * 2 + (streak >= 3 ? Math.min(streak, 10) : 0);
+      score += gained;
+      timeLeft = Math.min(MAX_TIME, timeLeft + BONUS);
+      btn.classList.add("right");
+      fb.textContent = pick(praise) + "  +" + gained;
+      fb.className = "";
+      card.classList.remove("celebrate"); void card.offsetWidth; card.classList.add("celebrate");
+      floatDelta("+2 ثانية", true);
+      var r = btn.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2);
+      sndRight();
+
+      var newLevel = 1 + Math.floor(correct / 5);
+      renderHud(); renderTimer();
+      setTimeout(function(){
+        if (!playing) return;
+        if (newLevel > level){
+          level = newLevel;
+          levelToast(level);
+          sndLevel();
+          renderHud();
+        }
+        fb.textContent = "";
+        nextQuestion();
+      }, 420);
+    } else {
+      wrong++; streak = 0;
+      timeLeft = Math.max(0, timeLeft - PENALTY);
+      btn.classList.add("wrong");
+      for (var i = 0; i < buttons.length; i++){
+        if (Number(buttons[i].textContent) === currentAnswer) buttons[i].classList.add("right");
+        else if (buttons[i] !== btn) buttons[i].classList.add("dim");
+      }
+      fb.textContent = pick(encourage);
+      fb.className = "bad";
+      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      floatDelta("−3 ثواني", false);
+      sndWrong();
+      renderHud(); renderTimer();
+      if (timeLeft <= 0){ setTimeout(endGame, 700); return; }
+      setTimeout(function(){
+        if (!playing) return;
+        fb.textContent = ""; fb.className = "";
+        nextQuestion();
+      }, 850);
+    }
+  }
+
+  /* timer loop */
+  function tick(now){
+    if (!playing) return;
+    var dt = (now - lastTick) / 1000;
+    lastTick = now;
+    if (dt > 0 && dt < 2) timeLeft -= dt;
+    var whole = Math.ceil(timeLeft);
+    if (whole !== lastWholeSec){
+      lastWholeSec = whole;
+      if (whole <= 5 && whole > 0) tone(990, .09, 0);
+    }
+    renderTimer();
+    if (timeLeft <= 0){ timeLeft = 0; renderTimer(); endGame(); return; }
+    timerId = requestAnimationFrame(tick);
+  }
+
+  function startGame(){
+    timeLeft = START_TIME; score = 0; streak = 0; bestStreak = 0;
+    correct = 0; wrong = 0; level = 1; lastWholeSec = START_TIME;
+    playing = true;
+    $("feedback").textContent = ""; $("feedback").className = "";
+    showScreen("screen-game");
+    renderHud(); renderTimer();
+    nextQuestion();
+    cancelAnimationFrame(timerId);
+    lastTick = performance.now();
+    timerId = requestAnimationFrame(tick);
+    tone(523,.12,0); tone(784,.16,.1);
+  }
+
+  function endGame(){
+    if (!playing) return;
+    playing = false;
+    cancelAnimationFrame(timerId);
+    sndEnd();
+    var isBest = score > bestScore;
+    if (isBest) bestScore = score;
+    var total = correct + wrong;
+    var acc = total ? Math.round((correct / total) * 100) : 0;
+
+    var title, sub;
+    if (score >= 400){ title = "بطل الرياضيات!"; sub = "إيه الأداء الخرافي ده؟ انت وحش حساب!"; }
+    else if (score >= 250){ title = "رائع يا بطل!"; sub = "سرعة ودقة… قربت من القمة!"; }
+    else if (score >= 140){ title = "برافو عليك!"; sub = "أداء جميل، والمرة الجاية أعلى!"; }
+    else if (score >= 60){ title = "بداية حلوة!"; sub = "اتدرب شوية وهتكسر الرقم ده بسهولة"; }
+    else { title = "خلص الوقت!"; sub = "كل بطل بدأ من هنا… العب تاني وحاول تكسب!"; }
+
+    $("end-title").textContent = title;
+    $("end-sub").textContent = sub;
+    $("final-score").textContent = score;
+    $("best-line").textContent = isBest && score > 0
+      ? "رقم قياسي جديد ليك!"
+      : "أعلى نتيجة ليك: " + bestScore + " نقطة";
+    $("stat-correct").textContent = correct;
+    $("stat-accuracy").textContent = acc + "%";
+    $("stat-streak").textContent = bestStreak;
+    $("stat-level").textContent = level;
+    showScreen("screen-end");
+    if (score >= 140){
+      var w = window.innerWidth;
+      burst(w * 0.25, 180); burst(w * 0.75, 160); burst(w * 0.5, 120);
+    }
+  }
+
+  /* toast */
+  var toastTimer = null;
+  function toast(msg){
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+  }
+
+  /* events */
+  $("start-btn").addEventListener("click", startGame);
+  $("again-btn").addEventListener("click", startGame);
+  $("sound-btn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    $("sound-waves").style.display = soundOn ? "" : "none";
+    $("sound-x").style.display = soundOn ? "none" : "";
+    if (soundOn) tone(784,.12,0);
+  });
+  $("share-btn").addEventListener("click", function(){
+    var text = "جبت " + score + " نقطة في تحدي الـ60 ثانية للرياضيات، وجاوبت " + correct +
+      " إجابة صح ووصلت للمستوى " + level + "! تقدر تكسر رقمي؟";
+    if (navigator.share){
+      navigator.share({ title: "تحدي الـ60 ثانية", text: text }).catch(function(){});
+    } else if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        toast("اتنسخت نتيجتك! الصقها لصحابك وتحداهم");
+      }).catch(function(){ toast(text); });
+    } else {
+      toast(text);
+    }
+  });
+  document.addEventListener("keydown", function(e){
+    if (!playing || locked) return;
+    var idx = ["1","2","3","4"].indexOf(e.key);
+    if (idx >= 0){
+      var btn = $("answers").children[idx];
+      if (btn) answer(btn, Number(btn.textContent));
+    }
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) lastTick = performance.now();
+  });
+})();
+</script>
+</body>
+</html>
